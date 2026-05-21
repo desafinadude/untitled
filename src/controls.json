@@ -1,0 +1,608 @@
+{
+  "sections": [
+    {
+      "id": "layout",
+      "label": "Layout",
+      "icon": "⊞",
+      "description": "Controls how the element displays and behaves in the document flow",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "display",
+          "label": "display",
+          "description": "Sets whether and how an element is displayed. block = full width, flex = flexible box layout, inline = flows with text",
+          "type": "button-group",
+          "cssProperty": "display",
+          "options": [
+            { "value": "block", "label": "block" },
+            { "value": "flex", "label": "flex" },
+            { "value": "inline-block", "label": "inline-block" },
+            { "value": "inline", "label": "inline" },
+            { "value": "none", "label": "none" }
+          ]
+        },
+        {
+          "id": "flexDirection",
+          "label": "flex-direction",
+          "description": "Defines the main axis direction for flex children. row = horizontal, column = vertical",
+          "type": "button-group",
+          "cssProperty": "flexDirection",
+          "showWhen": { "control": "display", "value": ["flex"] },
+          "options": [
+            { "value": "row", "label": "→" },
+            { "value": "column", "label": "↓" },
+            { "value": "row-reverse", "label": "←" },
+            { "value": "column-reverse", "label": "↑" }
+          ]
+        },
+        {
+          "id": "alignItems",
+          "label": "align-items",
+          "description": "Aligns flex children along the cross axis. start = top, center = middle, end = bottom, stretch = full height",
+          "type": "button-group",
+          "cssProperty": "alignItems",
+          "showWhen": { "control": "display", "value": ["flex"] },
+          "options": [
+            { "value": "flex-start", "label": "⬆" },
+            { "value": "center", "label": "↕" },
+            { "value": "flex-end", "label": "⬇" },
+            { "value": "stretch", "label": "⇔" }
+          ]
+        },
+        {
+          "id": "justifyContent",
+          "label": "justify-content",
+          "description": "Distributes flex children along the main axis. Controls spacing between and around items",
+          "type": "button-group",
+          "cssProperty": "justifyContent",
+          "showWhen": { "control": "display", "value": ["flex"] },
+          "options": [
+            { "value": "flex-start", "label": "⬅" },
+            { "value": "center", "label": "↔" },
+            { "value": "flex-end", "label": "➡" },
+            { "value": "space-between", "label": "⇄" },
+            { "value": "space-around", "label": "⇇" }
+          ]
+        },
+        {
+          "id": "flexWrap",
+          "label": "flex-wrap",
+          "description": "Controls whether flex children wrap to a new line when they overflow the container",
+          "type": "button-group",
+          "cssProperty": "flexWrap",
+          "showWhen": { "control": "display", "value": ["flex"] },
+          "options": [
+            { "value": "nowrap", "label": "—" },
+            { "value": "wrap", "label": "⬌" },
+            { "value": "wrap-reverse", "label": "⬍" }
+          ]
+        },
+        {
+          "id": "columnGap",
+          "label": "column-gap",
+          "description": "Sets the gap between columns of flex/grid children",
+          "type": "unit",
+          "cssProperty": "columnGap",
+          "defaultUnit": "px",
+          "units": ["px", "em", "rem"],
+          "showWhen": { "control": "display", "value": ["flex"] }
+        },
+        {
+          "id": "rowGap",
+          "label": "row-gap",
+          "description": "Sets the gap between rows of flex/grid children",
+          "type": "unit",
+          "cssProperty": "rowGap",
+          "defaultUnit": "px",
+          "units": ["px", "em", "rem"],
+          "showWhen": { "control": "display", "value": ["flex"] }
+        },
+        {
+          "id": "flexGrow",
+          "label": "flex-grow",
+          "description": "Defines how much a flex item can grow relative to siblings. 0 = no grow, 1 = even space, 2 = double space",
+          "type": "number",
+          "cssProperty": "flexGrow",
+          "showWhen": { "control": "display", "value": ["flex"] }
+        },
+        {
+          "id": "flexShrink",
+          "label": "flex-shrink",
+          "description": "Defines how much a flex item can shrink relative to siblings. 0 = no shrink, 1 = even shrink",
+          "type": "number",
+          "cssProperty": "flexShrink",
+          "showWhen": { "control": "display", "value": ["flex"] }
+        },
+        {
+          "id": "flexBasis",
+          "label": "flex-basis",
+          "description": "Sets the initial main-axis size of a flex item before grow/shrink calculations",
+          "type": "unit",
+          "cssProperty": "flexBasis",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "auto"],
+          "showWhen": { "control": "display", "value": ["flex"] }
+        },
+        {
+          "id": "overflow",
+          "label": "overflow",
+          "description": "Controls what happens when content overflows the element's box. hidden = clip, scroll = always show scrollbars, auto = show when needed",
+          "type": "select",
+          "cssProperty": "overflow",
+          "options": [
+            { "value": "visible", "label": "visible" },
+            { "value": "hidden", "label": "hidden" },
+            { "value": "scroll", "label": "scroll" },
+            { "value": "auto", "label": "auto" }
+          ]
+        },
+        {
+          "id": "zIndex",
+          "label": "z-index",
+          "description": "Controls the stack order of positioned elements. Higher values appear on top",
+          "type": "number",
+          "cssProperty": "zIndex"
+        }
+      ]
+    },
+    {
+      "id": "sizing",
+      "label": "Sizing",
+      "icon": "⤡",
+      "description": "Controls the dimensions of the element",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "width",
+          "label": "width",
+          "description": "Sets the width of the element. Can use any CSS unit (px, %, vw, etc.)",
+          "type": "unit",
+          "cssProperty": "width",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        },
+        {
+          "id": "height",
+          "label": "height",
+          "description": "Sets the height of the element. Can use any CSS unit",
+          "type": "unit",
+          "cssProperty": "height",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        },
+        {
+          "id": "minWidth",
+          "label": "min-width",
+          "description": "Sets the minimum width. Element will not shrink below this value",
+          "type": "unit",
+          "cssProperty": "minWidth",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        },
+        {
+          "id": "minHeight",
+          "label": "min-height",
+          "description": "Sets the minimum height. Element will not shrink below this value",
+          "type": "unit",
+          "cssProperty": "minHeight",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        },
+        {
+          "id": "maxWidth",
+          "label": "max-width",
+          "description": "Sets the maximum width. Element will not grow beyond this value",
+          "type": "unit",
+          "cssProperty": "maxWidth",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        },
+        {
+          "id": "maxHeight",
+          "label": "max-height",
+          "description": "Sets the maximum height. Element will not grow beyond this value",
+          "type": "unit",
+          "cssProperty": "maxHeight",
+          "defaultUnit": "px",
+          "units": ["px", "%", "em", "rem", "vw", "vh"]
+        }
+      ]
+    },
+    {
+      "id": "spacing",
+      "label": "Spacing",
+      "icon": "⊟",
+      "description": "Controls the space inside (padding) and outside (margin) the element",
+      "defaultOpen": true,
+      "controls": [
+        {
+          "id": "padding",
+          "type": "group-cross",
+          "label": "PADDING",
+          "description": "Space inside the element between the content and the border",
+          "linkable": true,
+          "children": [
+            { "id": "paddingTop", "type": "unit", "label": "padding-top", "cssProperty": "paddingTop", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "paddingRight", "type": "unit", "label": "padding-right", "cssProperty": "paddingRight", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "paddingBottom", "type": "unit", "label": "padding-bottom", "cssProperty": "paddingBottom", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "paddingLeft", "type": "unit", "label": "padding-left", "cssProperty": "paddingLeft", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] }
+          ]
+        },
+        {
+          "id": "margin",
+          "type": "group-cross",
+          "label": "MARGIN",
+          "description": "Space outside the element between the border and surrounding elements",
+          "linkable": true,
+          "children": [
+            { "id": "marginTop", "type": "unit", "label": "margin-top", "cssProperty": "marginTop", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "marginRight", "type": "unit", "label": "margin-right", "cssProperty": "marginRight", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "marginBottom", "type": "unit", "label": "margin-bottom", "cssProperty": "marginBottom", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "marginLeft", "type": "unit", "label": "margin-left", "cssProperty": "marginLeft", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "typography",
+      "label": "Typography",
+      "icon": "Aa",
+      "description": "Controls the appearance and style of text content",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "htmlTag",
+          "label": "HTML Tag",
+          "description": "The semantic HTML element used to render this text. Affects SEO and accessibility",
+          "type": "tag-select",
+          "applicableTo": ["text"]
+        },
+        {
+          "id": "fontFamily",
+          "label": "font-family",
+          "description": "Specifies the typeface for text. Multiple values act as a fallback stack",
+          "type": "select",
+          "cssProperty": "fontFamily",
+          "options": [
+            { "value": "", "label": "inherit" },
+            { "value": "sans-serif", "label": "sans-serif" },
+            { "value": "serif", "label": "serif" },
+            { "value": "monospace", "label": "monospace" },
+            { "value": "Arial", "label": "Arial" },
+            { "value": "Georgia", "label": "Georgia" },
+            { "value": "Times New Roman", "label": "Times New Roman" },
+            { "value": "Courier New", "label": "Courier New" },
+            { "value": "Helvetica", "label": "Helvetica" },
+            { "value": "Verdana", "label": "Verdana" },
+            { "value": "Trebuchet MS", "label": "Trebuchet MS" },
+            { "value": "Impact", "label": "Impact" }
+          ]
+        },
+        {
+          "id": "fontSize",
+          "label": "font-size",
+          "description": "Sets the size of the text. px = absolute, em/rem = relative to parent/root size",
+          "type": "unit",
+          "cssProperty": "fontSize",
+          "defaultUnit": "px",
+          "units": ["px", "em", "rem", "vw"]
+        },
+        {
+          "id": "fontWeight",
+          "label": "font-weight",
+          "description": "Controls the thickness of text characters. 400 = normal, 700 = bold",
+          "type": "select",
+          "cssProperty": "fontWeight",
+          "options": [
+            { "value": "normal", "label": "normal (400)" },
+            { "value": "bold", "label": "bold (700)" },
+            { "value": "100", "label": "100" },
+            { "value": "200", "label": "200" },
+            { "value": "300", "label": "300" },
+            { "value": "400", "label": "400" },
+            { "value": "500", "label": "500" },
+            { "value": "600", "label": "600" },
+            { "value": "700", "label": "700" },
+            { "value": "800", "label": "800" },
+            { "value": "900", "label": "900" }
+          ]
+        },
+        {
+          "id": "lineHeight",
+          "label": "line-height",
+          "description": "Sets the vertical spacing between lines of text. Unitless values are relative to font-size",
+          "type": "unit",
+          "cssProperty": "lineHeight",
+          "defaultUnit": "px",
+          "units": ["px", "em", "rem", "%"]
+        },
+        {
+          "id": "letterSpacing",
+          "label": "letter-spacing",
+          "description": "Increases or decreases the space between text characters (tracking)",
+          "type": "unit",
+          "cssProperty": "letterSpacing",
+          "defaultUnit": "px",
+          "units": ["px", "em"]
+        },
+        {
+          "id": "textAlign",
+          "label": "text-align",
+          "description": "Horizontally aligns inline content within the element",
+          "type": "button-group",
+          "cssProperty": "textAlign",
+          "options": [
+            { "value": "left", "label": "left" },
+            { "value": "center", "label": "center" },
+            { "value": "right", "label": "right" },
+            { "value": "justify", "label": "justify" }
+          ]
+        },
+        {
+          "id": "color",
+          "label": "color",
+          "description": "Sets the foreground/text color of the element. Accepts hex, rgb, hsl, or named colors",
+          "type": "color",
+          "cssProperty": "color"
+        },
+        {
+          "id": "textTransform",
+          "label": "text-transform",
+          "description": "Changes the capitalization of text without changing the source content",
+          "type": "button-group",
+          "cssProperty": "textTransform",
+          "options": [
+            { "value": "none", "label": "none" },
+            { "value": "uppercase", "label": "UPPER" },
+            { "value": "lowercase", "label": "lower" },
+            { "value": "capitalize", "label": "Title" }
+          ]
+        },
+        {
+          "id": "textDecoration",
+          "label": "text-decoration",
+          "description": "Adds decorative lines to text. Commonly used for links",
+          "type": "button-group",
+          "cssProperty": "textDecoration",
+          "options": [
+            { "value": "none", "label": "none" },
+            { "value": "underline", "label": "underline" },
+            { "value": "line-through", "label": "line-through" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "icon": "◧",
+      "description": "Controls the background appearance behind the element's content and padding",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "backgroundColor",
+          "label": "background-color",
+          "description": "Sets the background color of the element. Shows behind content and padding areas",
+          "type": "color",
+          "cssProperty": "backgroundColor"
+        },
+        {
+          "id": "opacity",
+          "label": "opacity",
+          "description": "Controls the transparency of the entire element. 0 = fully transparent, 1 = fully opaque",
+          "type": "unit",
+          "cssProperty": "opacity",
+          "defaultUnit": "",
+          "units": [""]
+        },
+        {
+          "id": "backgroundImage",
+          "label": "background-image",
+          "description": "Sets one or more background images on the element. Use url('image.jpg') format",
+          "type": "text",
+          "cssProperty": "backgroundImage"
+        },
+        {
+          "id": "backgroundSize",
+          "label": "background-size",
+          "description": "Controls the size of the background image. cover = fill container, contain = fit entire image",
+          "type": "select",
+          "cssProperty": "backgroundSize",
+          "options": [
+            { "value": "", "label": "auto" },
+            { "value": "cover", "label": "cover" },
+            { "value": "contain", "label": "contain" },
+            { "value": "auto", "label": "auto" }
+          ]
+        },
+        {
+          "id": "backgroundPosition",
+          "label": "background-position",
+          "description": "Sets the starting position of the background image within the element",
+          "type": "select",
+          "cssProperty": "backgroundPosition",
+          "options": [
+            { "value": "", "label": "initial" },
+            { "value": "center", "label": "center" },
+            { "value": "top", "label": "top" },
+            { "value": "bottom", "label": "bottom" },
+            { "value": "left", "label": "left" },
+            { "value": "right", "label": "right" },
+            { "value": "top left", "label": "top left" },
+            { "value": "top right", "label": "top right" },
+            { "value": "bottom left", "label": "bottom left" },
+            { "value": "bottom right", "label": "bottom right" }
+          ]
+        },
+        {
+          "id": "backgroundRepeat",
+          "label": "background-repeat",
+          "description": "Controls how the background image tiles when smaller than the element",
+          "type": "select",
+          "cssProperty": "backgroundRepeat",
+          "options": [
+            { "value": "", "label": "repeat" },
+            { "value": "no-repeat", "label": "no-repeat" },
+            { "value": "repeat", "label": "repeat" },
+            { "value": "repeat-x", "label": "repeat-x" },
+            { "value": "repeat-y", "label": "repeat-y" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "borders",
+      "label": "Borders",
+      "icon": "◻",
+      "description": "Controls the border drawn around the element's padding edge",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "borderWidth",
+          "type": "group-cross",
+          "label": "BORDER WIDTH",
+          "description": "Thickness of the border on each side",
+          "linkable": true,
+          "children": [
+            { "id": "borderTopWidth", "type": "unit", "label": "border-top-width", "cssProperty": "borderTopWidth", "defaultUnit": "px", "units": ["px", "em", "rem"] },
+            { "id": "borderRightWidth", "type": "unit", "label": "border-right-width", "cssProperty": "borderRightWidth", "defaultUnit": "px", "units": ["px", "em", "rem"] },
+            { "id": "borderBottomWidth", "type": "unit", "label": "border-bottom-width", "cssProperty": "borderBottomWidth", "defaultUnit": "px", "units": ["px", "em", "rem"] },
+            { "id": "borderLeftWidth", "type": "unit", "label": "border-left-width", "cssProperty": "borderLeftWidth", "defaultUnit": "px", "units": ["px", "em", "rem"] }
+          ]
+        },
+        {
+          "id": "borderStyle",
+          "label": "border-style",
+          "description": "Defines the visual style of the border line. solid = continuous line, dashed = broken line, dotted = small dots",
+          "type": "select",
+          "cssProperty": "borderStyle",
+          "options": [
+            { "value": "", "label": "none" },
+            { "value": "solid", "label": "solid" },
+            { "value": "dashed", "label": "dashed" },
+            { "value": "dotted", "label": "dotted" },
+            { "value": "double", "label": "double" }
+          ]
+        },
+        {
+          "id": "borderColor",
+          "label": "border-color",
+          "description": "Sets the color of the border on all sides",
+          "type": "color",
+          "cssProperty": "borderColor"
+        },
+        {
+          "id": "borderRadius",
+          "type": "group-cross",
+          "label": "BORDER RADIUS",
+          "description": "Rounds the corners of the element's border box",
+          "layout": "grid2x2",
+          "linkable": true,
+          "children": [
+            { "id": "borderTopLeftRadius", "type": "unit", "label": "top-left", "cssProperty": "borderTopLeftRadius", "defaultUnit": "px", "units": ["px", "%", "em", "rem"] },
+            { "id": "borderTopRightRadius", "type": "unit", "label": "top-right", "cssProperty": "borderTopRightRadius", "defaultUnit": "px", "units": ["px", "%", "em", "rem"] },
+            { "id": "borderBottomLeftRadius", "type": "unit", "label": "bottom-left", "cssProperty": "borderBottomLeftRadius", "defaultUnit": "px", "units": ["px", "%", "em", "rem"] },
+            { "id": "borderBottomRightRadius", "type": "unit", "label": "bottom-right", "cssProperty": "borderBottomRightRadius", "defaultUnit": "px", "units": ["px", "%", "em", "rem"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "icon": "✚",
+      "description": "Controls how the element is positioned in the document and its stacking behavior",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "position",
+          "label": "position",
+          "description": "Sets the positioning method. relative = offset from normal position, absolute = relative to nearest positioned ancestor, fixed = relative to viewport, sticky = hybrid of relative and fixed",
+          "type": "select",
+          "cssProperty": "position",
+          "options": [
+            { "value": "static", "label": "static" },
+            { "value": "relative", "label": "relative" },
+            { "value": "absolute", "label": "absolute" },
+            { "value": "fixed", "label": "fixed" },
+            { "value": "sticky", "label": "sticky" }
+          ]
+        },
+        {
+          "id": "positionOffsets",
+          "type": "group-cross",
+          "label": "OFFSETS",
+          "description": "Offsets the element from its positioned reference. Only applies when position is not static",
+          "linkable": false,
+          "children": [
+            { "id": "top", "type": "unit", "label": "top", "cssProperty": "top", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "right", "type": "unit", "label": "right", "cssProperty": "right", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "bottom", "type": "unit", "label": "bottom", "cssProperty": "bottom", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] },
+            { "id": "left", "type": "unit", "label": "left", "cssProperty": "left", "defaultUnit": "px", "units": ["px", "%", "em", "rem", "vw", "vh"] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effects",
+      "label": "Effects",
+      "icon": "✦",
+      "description": "Visual effects like shadows, transforms, transitions, and cursor behavior",
+      "defaultOpen": false,
+      "controls": [
+        {
+          "id": "boxShadow",
+          "label": "box-shadow",
+          "description": "Adds shadow effects around the element's frame. Format: offset-x offset-y blur-radius spread color",
+          "type": "text",
+          "cssProperty": "boxShadow"
+        },
+        {
+          "id": "transform",
+          "label": "transform",
+          "description": "Applies 2D or 3D transformations. Uses functions like rotate(), scale(), translate(), skew()",
+          "type": "text",
+          "cssProperty": "transform"
+        },
+        {
+          "id": "transition",
+          "label": "transition",
+          "description": "Defines how property changes animate over time. Format: property duration timing-function delay",
+          "type": "text",
+          "cssProperty": "transition"
+        },
+        {
+          "id": "cursor",
+          "label": "cursor",
+          "description": "Changes the mouse cursor when hovering over the element",
+          "type": "select",
+          "cssProperty": "cursor",
+          "options": [
+            { "value": "", "label": "auto" },
+            { "value": "pointer", "label": "pointer" },
+            { "value": "grab", "label": "grab" },
+            { "value": "move", "label": "move" },
+            { "value": "text", "label": "text" },
+            { "value": "not-allowed", "label": "not-allowed" },
+            { "value": "help", "label": "help" },
+            { "value": "wait", "label": "wait" }
+          ]
+        },
+        {
+          "id": "userSelect",
+          "label": "user-select",
+          "description": "Controls whether users can select/highlight text content. none = prevent selection",
+          "type": "select",
+          "cssProperty": "userSelect",
+          "options": [
+            { "value": "", "label": "auto" },
+            { "value": "auto", "label": "auto" },
+            { "value": "none", "label": "none" },
+            { "value": "text", "label": "text" },
+            { "value": "all", "label": "all" }
+          ]
+        }
+      ]
+    }
+  ]
+}
